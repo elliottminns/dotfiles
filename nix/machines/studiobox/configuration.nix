@@ -1,8 +1,7 @@
 {pkgs, ...}: {
-  imports = [../../modules/workstation-base.nix ./secrets.nix ./rgb.nix];
+  imports = [../../configuration.nix ./secrets.nix ./rgb.nix];
 
   services.fwupd.enable = true;
-  services.displayManager.gdm.enable = true;
   security.rtkit.enable = true;
 
   # Enforce the configured credentials on activation, including account unlock.
@@ -11,5 +10,6 @@
   programs.gnupg.agent.pinentryPackage = pkgs.pinentry-gnome3;
   environment.systemPackages = [pkgs.usbutils];
 
+  home-manager.users.elliott.home.stateVersion = "26.05";
   system.stateVersion = "26.05";
 }

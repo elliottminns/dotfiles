@@ -99,7 +99,18 @@
           name = "studiobox";
           hardware = nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series;
           configuration = ./machines/studiobox/configuration.nix;
-          home = ./home/home-studiobox.nix;
+          gaps = false;
+          hasGaming = false;
+          monitors = [
+            {
+              name = "HDMI-A-1";
+              dimensions = "preferred";
+              position = "0x0";
+              scale = 1;
+              framerate = 60;
+              transform = 0;
+            }
+          ];
           cursor = 32;
         }
         {
@@ -269,7 +280,7 @@
               {
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
-                home-manager.users.elliott = import (host.home or ./home/home.nix);
+                home-manager.users.elliott = import ./home/home.nix;
                 home-manager.extraSpecialArgs = {
                   inherit inputs;
                   meta = host;

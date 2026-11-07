@@ -1,11 +1,10 @@
 # Studiobox
 
-Framework Desktop filming host with GNOME, shared GNOME preferences, a shared
-Home Manager profile, Tailscale, SSH, and PipeWire. Common system settings and
-Elliott's account are defined in `../../modules/workstation-base.nix`; common
-Home Manager settings (shells, terminals, editors, Git, GPG, and applications)
-live in `../../home/common.nix`. Recording applications and
-capture-card drivers can be added once the filming hardware is decided.
+Framework Desktop using the same system and Home Manager configuration as
+zenbox: `../../configuration.nix` and `../../home/home.nix`. This includes the
+shared desktops, development tools, recording applications, and services.
+Hardware, secrets provisioning, fan RGB controls, and the original system and
+Home Manager state versions remain host-specific in this directory.
 
 ## Fan RGB
 

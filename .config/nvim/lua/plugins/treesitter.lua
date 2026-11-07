@@ -14,8 +14,14 @@ return {
 			return require("plugins.configs.treesitter")
 		end,
 		config = function(_, languages)
-			require("nvim-treesitter").setup()
-			require("nvim-treesitter").install(languages)
+			local treesitter = require("nvim-treesitter")
+			if treesitter.install then
+				treesitter.setup()
+				treesitter.install(languages)
+			else
+				-- Older locked commits use the configs module instead of the main API.
+				require("nvim-treesitter.configs").setup({ ensure_installed = languages })
+			end
 
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = languages,
@@ -31,7 +37,9 @@ return {
 					if vim.bo.filetype == "rust" then
 						vim.bo.indentexpr = "v:lua.require'config.rust_indent'.indentexpr()"
 					else
-						vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+						vim.bo.indentexpr = treesitter.indentexpr
+							and "v:lua.require'nvim-treesitter'.indentexpr()"
+							or "nvim_treesitter#indent()"
 					end
 				end,
 			})

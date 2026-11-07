@@ -12,7 +12,7 @@
         x = 4;
         y = 8;
       };
-      decorations = "Full";
+      decorations = "None";
       opacity = 1;
       startup_mode = "Windowed";
       title = "Alacritty";

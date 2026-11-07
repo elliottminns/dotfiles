@@ -151,7 +151,12 @@ function M.indentexpr()
 		return 0
 	end
 
-	return require("nvim-treesitter").indentexpr()
+	local treesitter = require("nvim-treesitter")
+	if treesitter.indentexpr then
+		return treesitter.indentexpr()
+	end
+
+	return require("nvim-treesitter.indent").get_indent()
 end
 
 M._begins_inside_string = begins_inside_string
