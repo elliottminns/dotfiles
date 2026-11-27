@@ -27,22 +27,6 @@
   boot.kernelModules = ["kvm-amd"];
   boot.extraModulePackages = [];
 
-  # The package copies the .ko directly, bypassing nixpkgs' module signing.
-  # Generate the certificate required when assembling the kernel module closure.
-  nixpkgs.overlays = [
-    (final: prev: {
-      linuxPackages_latest = prev.linuxPackages_latest.extend (_kernelFinal: kernelPrev: {
-        framework-laptop-kmod = kernelPrev.framework-laptop-kmod.overrideAttrs (old: {
-          postInstall =
-            (old.postInstall or "")
-            + ''
-              ${final.kmodigest}/bin/kmodigest "$out/lib/modules/${kernelPrev.kernel.modDirVersion}/extra/framework_laptop.ko"
-            '';
-        });
-      });
-    })
-  ];
-
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
   # still possible to use this option, but it's recommended to use it in conjunction
