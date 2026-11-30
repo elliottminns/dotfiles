@@ -80,6 +80,13 @@
 
       hosts = [
         {
+          name = "zentower";
+          hardware = null;
+          configuration = ./machines/zentower/configuration.nix;
+          home = ./home/home-studiobox.nix;
+          cursor = 32;
+        }
+        {
           name = "studiobox";
           hardware = nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series;
           configuration = ./machines/studiobox/configuration.nix;
