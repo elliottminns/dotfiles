@@ -34,6 +34,7 @@ in {
 
   # Allows uv-managed Python downloads and other generic Linux binaries to run.
   programs.nix-ld.enable = true;
+  programs.gnupg.agent.pinentryPackage = lib.mkIf (meta.hostname == "zen13") pkgs.pinentry-gnome3;
 
   nixpkgs = {
     # You can add overlays here
