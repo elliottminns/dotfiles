@@ -83,7 +83,16 @@
           name = "zentower";
           hardware = null;
           configuration = ./machines/zentower/configuration.nix;
-          home = ./home/home-studiobox.nix;
+          gaps = false;
+          monitors = [
+            {
+              name = "DP-1";
+              dimensions = "preferred";
+              position = "0x0";
+              scale = 1;
+              transform = 0;
+            }
+          ];
           cursor = 32;
         }
         {

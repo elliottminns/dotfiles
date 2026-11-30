@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [../../modules/workstation-base.nix];
 
   services.displayManager.gdm.enable = true;
@@ -15,7 +19,33 @@
     open = true;
     modesetting.enable = true;
   };
-  environment.systemPackages = [pkgs.ffmpeg-full];
+  environment.systemPackages = [
+    pkgs.ffmpeg-full
+    pkgs.grim
+    pkgs.wofi
+    pkgs.zenity
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+
+  home-manager.backupFileExtension = "before-zentower-style";
+  home-manager.users.elliott = {lib, ...}: {
+    disabledModules = [../../home/ags/default.nix];
+    home.stateVersion = lib.mkForce "26.05";
+    wayland.windowManager.hyprland = {
+      configType = lib.mkForce "lua";
+      settings = lib.mkForce {};
+      extraConfig = builtins.readFile ./hyprland.lua;
+    };
+    services.hyprpaper.settings = lib.mkForce {
+      splash = false;
+      wallpaper = [
+        {
+          monitor = "";
+          path = "${../../../wallpapers/earthset.jpg}";
+        }
+      ];
+    };
+  };
 
   system.stateVersion = "26.05";
 }
