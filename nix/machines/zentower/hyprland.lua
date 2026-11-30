@@ -62,6 +62,7 @@ hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "easeOutCubic"
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "easeInOutCubic", style = "slide" })
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl output create headless recording-5k")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme Adwaita")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic")
