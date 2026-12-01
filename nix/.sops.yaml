@@ -6,7 +6,7 @@ creation_rules:
     key_groups:
       - pgp:
           - *elliott
-  - path_regex: ^secrets/ghcr\.yaml$
+  - path_regex: ^secrets/(ghcr|registry)\.yaml$
     key_groups:
       - age:
           - *zenbox
