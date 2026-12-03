@@ -24,6 +24,7 @@
   };
 in {
   imports = [
+    ./modules/bluetooth-initrd.nix
     ./modules/languages.nix
     ./modules/gnome.nix
     ./modules/gaming.nix

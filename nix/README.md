@@ -1,3 +1,31 @@
+# Bluetooth keyboards at disk unlock
+
+`studiobox` and `zenbox` start Bluetooth in the systemd initrd before the
+LUKS unlock services. The initrd includes USB Bluetooth/HID drivers, MediaTek
+firmware, D-Bus, BlueZ, and a local snapshot of `/var/lib/bluetooth`.
+
+Pair and trust the keyboard on each desktop while normally booted, then rebuild
+that host's boot configuration. For example, on studiobox, from this directory:
+
+```sh
+bluetoothctl
+# In bluetoothctl: power on, scan on, pair <address>, trust <address>, connect <address>
+# Then: quit
+sudo nixos-rebuild boot --flake path:.#studiobox
+```
+
+Use `#zenbox` on zenbox. Rebuild after changing pairings so the initrd receives
+the updated keys. On a fresh installation with no Bluetooth state directory,
+create it first with `sudo install -d -m 0700 /var/lib/bluetooth` (under `/mnt`
+when installing there). An empty directory allows installation but cannot
+reconnect a keyboard until it has been paired and another rebuild performed.
+
+Pairing keys are appended on the target machine during bootloader installation;
+they are not committed or copied into the Nix store. They are present in the
+unencrypted initrd on the boot partition, including keys for other paired devices.
+Keep a wired keyboard available for the first reboot to verify Bluetooth input
+at the password prompt. These changes do not configure automatic disk unlock.
+
 # Installing
 
 First copy the disko config over
