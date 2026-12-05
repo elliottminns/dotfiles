@@ -50,11 +50,47 @@
     else:
         sys.exit("Registry credentials are managed by SOPS; edit secrets/registry.yaml instead")
   '';
-in {
-  home.packages = [ghcrCredentialHelper registryCredentialHelper];
-  home.file.".docker/config.json".text = builtins.toJSON {
-    credsStore = if pkgs.stdenv.isDarwin then "desktop" else "secretservice";
+  dockerSettings = {
+    credsStore = if pkgs.stdenv.hostPlatform.isDarwin then "desktop" else "secretservice";
     credHelpers."ghcr.io" = "sops-ghcr";
     credHelpers."registry.tail519a00.ts.net" = "sops-registry";
   };
+in {
+  home.packages = [ghcrCredentialHelper registryCredentialHelper];
+  home.file = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
+    ".docker/config.json".text = builtins.toJSON dockerSettings;
+  };
+  # Docker Desktop writes its own settings to this file.
+  home.activation.mergeDockerConfig = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+    lib.hm.dag.entryAfter ["linkGeneration"] ''
+      run ${pkgs.python3}/bin/python3 - ${lib.escapeShellArg (builtins.toJSON dockerSettings)} <<'PY'
+      import json
+      import os
+      from pathlib import Path
+      import sys
+      import tempfile
+
+      path = (Path.home() / ".docker" / "config.json").resolve()
+      settings = json.loads(sys.argv[1])
+      try:
+          config = json.loads(path.read_text())
+      except FileNotFoundError:
+          config = {}
+      previous = json.dumps(config, sort_keys=True)
+      config.setdefault("credsStore", settings["credsStore"])
+      config.setdefault("credHelpers", {}).update(settings["credHelpers"])
+      if json.dumps(config, sort_keys=True) != previous:
+          path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+          with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as output:
+              temporary = Path(output.name)
+              try:
+                  json.dump(config, output, indent=2)
+                  output.write("\n")
+                  output.close()
+                  os.replace(temporary, path)
+              finally:
+                  temporary.unlink(missing_ok=True)
+      PY
+    ''
+  );
 }

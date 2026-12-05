@@ -254,6 +254,7 @@
           "adobe-creative-cloud"
           "balenaetcher"
           "blender"
+          "chatgpt"
           "cinebench"
           "discord"
           "displaylink"
