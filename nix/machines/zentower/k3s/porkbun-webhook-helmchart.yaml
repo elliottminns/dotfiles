@@ -1,0 +1,11 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: cert-manager-webhook-porkbun
+  namespace: kube-system
+spec:
+  chart: https://github.com/pabloa/cert-manager-webhook-porkbun/releases/download/cert-manager-webhook-porkbun-1.1.1/cert-manager-webhook-porkbun-1.1.1.tgz
+  targetNamespace: cert-manager
+  createNamespace: true
+  valuesContent: |-
+    groupName: cert-manager-webhook-porkbun.pabloa.dev

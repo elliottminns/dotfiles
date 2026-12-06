@@ -3,7 +3,10 @@
   pkgs,
   ...
 }: {
-  imports = [../../modules/workstation-base.nix];
+  imports = [
+    ../../modules/workstation-base.nix
+    ./k3s.nix
+  ];
 
   services.displayManager.gdm.enable = true;
   security.rtkit.enable = true;

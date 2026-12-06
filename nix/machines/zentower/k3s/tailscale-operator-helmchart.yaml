@@ -1,0 +1,14 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: tailscale-operator
+  namespace: kube-system
+spec:
+  repo: https://pkgs.tailscale.com/helmcharts
+  chart: tailscale-operator
+  version: 1.104.4
+  targetNamespace: tailscale
+  createNamespace: true
+  valuesContent: |-
+    operatorConfig:
+      hostname: zentower-tailscale-operator
