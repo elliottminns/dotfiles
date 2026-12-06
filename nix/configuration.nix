@@ -115,9 +115,7 @@ in {
     else pkgs.linuxPackages_latest;
 
   # Helps recover from transient GPU/display glitches (e.g. hotplug/input-switch).
-  boot.kernelParams = [
-    "amdgpu.gpu_recovery=1"
-  ];
+  boot.kernelParams = lib.optional (meta.hostname != "zentower") "amdgpu.gpu_recovery=1";
 
   # List packages installed in system profile. To search, run:
   # Use the systemd-boot EFI boot loader.
@@ -302,7 +300,11 @@ in {
     vlc
     mpv
 
-    ffmpeg
+    (
+      if meta.hostname == "zentower"
+      then ffmpeg-full
+      else ffmpeg
+    )
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
